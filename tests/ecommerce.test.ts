@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import {
   ECOMMERCE_DOMAINS,
+  getEcommerceFamily,
   isAmazonEcommerceHost,
   isEbayEcommerceHost,
   isKnownEcommerceHost,
@@ -25,6 +26,20 @@ test("detects known ecommerce hosts across Amazon and eBay", () => {
   assert.equal(isKnownEcommerceHost("m.ebay.com.au"), true);
   assert.equal(isKnownEcommerceHost("checkout.ebay.co.uk"), true);
   assert.equal(isKnownEcommerceHost("shop.example.com"), false);
+});
+
+test("detects Allegro marketplaces and groups their regional domains", () => {
+  for (const domain of [
+    "allegro.pl",
+    "allegro.cz",
+    "allegro.sk",
+    "allegro.hu",
+  ]) {
+    assert.ok(ECOMMERCE_DOMAINS.includes(domain));
+    assert.equal(isKnownEcommerceHost(`www.${domain}`), true);
+    assert.equal(getEcommerceFamily(domain), "allegro");
+  }
+  assert.equal(getEcommerceFamily("allegro.example"), null);
 });
 
 test("classifies Amazon/eBay hosts using ecommerceDomainFamilyMap domains", () => {

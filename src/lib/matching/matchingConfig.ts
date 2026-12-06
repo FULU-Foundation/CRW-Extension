@@ -209,6 +209,10 @@ const DEFAULT_MATCHING_CONFIG: MatchingConfig = {
     "ebay.ph": "ebay",
     "ebay.my": "ebay",
     "ebay.sg": "ebay",
+    "allegro.pl": "allegro",
+    "allegro.cz": "allegro",
+    "allegro.sk": "allegro",
+    "allegro.hu": "allegro",
   },
 };
 
